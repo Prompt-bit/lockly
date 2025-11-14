@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ===== Basic Settings ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lockly Security</title>
+
+    <!-- ===== Branding ===== -->
+    <link rel="icon" href="favicon.png" type="image/png">
+    <meta name="theme-color" content="#0f9d58">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- ===== Social Preview ===== -->
+    <meta property="og:title" content="Lockly Security">
+    <meta property="og:description"
+          content="Welcome to Lockly Security. Your trusted source for the latest in security technology and solutions.">
+    <meta property="og:image" content="favicon.png">
+
+    <!-- ===== Performance ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+    <!-- ===== Web App Mode ===== -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- ===== Developer Easter Egg ===== -->
+    <meta name="support-message" content="Hello developer 👋 Welcome to Lockly Security!">
+    <script defer>
+        console.log("%cWelcome to Lockly Security 🔐",
+                    "color:#0f9d58; font-size:20px; font-weight:bold;");
+    </script>
+
+    <!-- ===== Bootstrap ===== -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous"
+    >
+
+    <!-- ===== Font Awesome ===== -->
+    <script src="https://kit.fontawesome.com/e04a44eac6.js" crossorigin="anonymous"></script>
+
+    <!-- ===== Styles ===== -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fafafa;
+            font-family: Arial, sans-serif;
+        }
+
+        .webpage-container {
+            max-width: 900px;
+            margin: auto;
+            padding: 15px;
+        }
+
+        h1.title {
+            font-weight: bold;
+            color: #0f9d58;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        #ad-1 img, #ad-2 img {
+            float: right;
+            margin-right: 20px;
+            border: 2px solid saddlebrown;
+            border-radius: 20px;
+            width: 170px;
+            height: 230px;
+            margin-left: 10px
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        #password-output {
+            font-family: monospace;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: #eee;
+            display: inline-block;
+        }
+
+        .password-card {
+            border-radius: 10px;
+            padding: 15px;
+            background: white;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== Welcome Section ===== -->
+    <div class="webpage-container">
+        <h1 class="title">🔐 Lockly Security</h1>
+        <div class="content mb-4">
+            <p>Welcome to Lockly Security. Your trusted source for the latest in security technology and solutions.</p>
+            <p>Explore our products and services designed to keep you safe and secure online.</p>
+        </div>
+
+        <!-- ===== Ads ===== -->
+        <div id="ad-1">
+            <img src="ad-1.png" alt="Advertisement 1">
+        </div>
+        <div id="ad-2">
+            <img src="ad-2_.png" alt="Advertisement 2">
+        </div>
+
+        <!-- ===== Password Generator ===== -->
+        <div class="card">
+            <h2>Password Generator</h2>
+            <label>Title of Password:</label>
+            <input id="pw-title" class="form-control mb-2" type="text">
+
+            <label>Website:</label>
+            <input id="pw-website" class="form-control mb-2" type="text" placeholder="https://example.com">
+
+            <label>Description:</label>
+            <textarea id="pw-description" class="form-control mb-3"></textarea>
+
+            <button class="btn btn-success mb-2" onclick="generatePassword()">Generate ASCII Password 🔑</button>
+            <div id="password-output"></div>
+            <button class="btn btn-primary mt-2" onclick="savePassword()">Save Password 💾</button>
+        </div>
+
+        <!-- ===== Saved Passwords ===== -->
+        <h3>Your Passwords</h3>
+        <div id="saved-passwords"></div>
+    </div>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        // Load saved passwords from localStorage on page load
+        document.addEventListener("DOMContentLoaded", function() {
+            const saved = JSON.parse(localStorage.getItem("locklyPasswords") || "[]");
+            for (const p of saved) displayPassword(p);
+        });
+
+        function generatePassword() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+[]{};:,.<>/?";
+            let pw = "";
+            for (let i = 0; i < 20; i++) {
+                pw += chars[Math.floor(Math.random() * chars.length)];
+            }
+            document.getElementById("password-output").innerText = pw;
+        }
+
+        function savePassword() {
+            const title = document.getElementById("pw-title").value.trim();
+            const website = document.getElementById("pw-website").value.trim();
+            const description = document.getElementById("pw-description").value.trim();
+            const password = document.getElementById("password-output").innerText;
+
+            if (!title || !website || !password) {
+                alert("Please fill in title, website, and generate a password.");
+                return;
+            }
+
+            const newPassword = { title, website, description, password };
+
+            // Save to localStorage
+            const saved = JSON.parse(localStorage.getItem("locklyPasswords") || "[]");
+            saved.push(newPassword);
+            localStorage.setItem("locklyPasswords", JSON.stringify(saved));
+
+            // Display on page
+            displayPassword(newPassword);
+
+            // Clear inputs
+            document.getElementById("pw-title").value = "";
+            document.getElementById("pw-website").value = "";
+            document.getElementById("pw-description").value = "";
+            document.getElementById("password-output").innerText = "";
+        }
+
+        function displayPassword(p) {
+            const container = document.getElementById("saved-passwords");
+            const card = document.createElement("div");
+            card.className = "password-card";
+            card.innerHTML = `
+                <h4><i class="fa-solid fa-globe"></i> ${p.title}</h4>
+                <p><strong>Website:</strong> <a href="${p.website}" target="_blank">${p.website}</a></p>
+                <p><strong>Description:</strong> ${p.description}</p>
+                <p><strong>Password:</strong> <code>${p.password}</code></p>
+            `;
+            container.appendChild(card);
+        }
+    </script>
+
+</body>
+</html>
